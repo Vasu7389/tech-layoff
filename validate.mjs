@@ -4,6 +4,11 @@ import { readFileSync } from "node:fs";
 const { schemaVersion, posts } = JSON.parse(readFileSync(new URL("./posts.json", import.meta.url), "utf8"));
 const eventsDataset = JSON.parse(readFileSync(new URL("./events.json", import.meta.url), "utf8"));
 const nonemptyString = (value) => typeof value === "string" && value.trim() !== "";
+const publicHttpsUrl = (value) => {
+  const url = typeof value === "string" && URL.parse(value);
+  return url?.protocol === "https:" && !url.username && !url.password;
+};
+const userPostFields = ["id", "source", "postUrl", "postedOn", "role", "skills", "experience", "lastCompany", "recruiterProfileUrl"];
 const validDate = (value) => {
   const date = new Date(value);
   return typeof value === "string" && Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
@@ -14,10 +19,19 @@ assert.equal(schemaVersion, 1, "Unexpected schema version");
 assert.ok(Array.isArray(posts), "Expected a posts array");
 
 for (const post of posts) {
-  const { id, source, postUrl, postedOn, role, skills, experience, lastCompany } = post;
-  const link = /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\/([a-z0-9]+)\/$/.exec(postUrl);
-  assert.equal(source, "reddit", id);
-  assert.ok(link && id === `reddit:${link[1]}`, `${id}: invalid source link or ID`);
+  const { id, source, postUrl, postedOn, role, skills, experience, lastCompany, recruiterProfileUrl } = post;
+  assert.ok(source === "reddit" || source === "user", `${id}: unsupported source`);
+  if (source === "reddit") {
+    const link = /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\/([a-z0-9]+)\/$/.exec(postUrl);
+    assert.ok(link && id === `reddit:${link[1]}`, `${id}: invalid Reddit link or ID`);
+    assert.ok(recruiterProfileUrl == null, `${id}: recruiter links require a first-person submission`);
+  } else {
+    assert.ok(Object.keys(post).every((key) => userPostFields.includes(key)), `${id}: use only fields in post-template.json`);
+    assert.ok(/^user:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id), `${id}: expected a user ID with a version 4 UUID`);
+    assert.notEqual(id, "user:00000000-0000-4000-8000-000000000000", "Replace the template ID");
+    assert.ok(postUrl === null || publicHttpsUrl(postUrl), `${id}: invalid public post URL`);
+    assert.ok(recruiterProfileUrl === null || publicHttpsUrl(recruiterProfileUrl), `${id}: invalid recruiter profile URL`);
+  }
   assert.ok(!seen.has(id), `${id}: duplicate post`);
   seen.add(id);
 
@@ -29,6 +43,7 @@ for (const post of posts) {
 
   if (experience !== null) {
     assert.ok(Number.isFinite(experience?.years) && experience.years >= 0, `${id}: invalid experience years`);
+    assert.ok(Object.keys(experience).every((key) => ["years", "qualifier", "scope"].includes(key)), `${id}: unexpected experience field`);
     assert.ok(["reported", "approximate", "more_than"].includes(experience.qualifier), `${id}: invalid experience qualifier`);
     assert.ok(nonemptyString(experience.scope), `${id}: missing experience scope`);
   }
@@ -64,4 +79,4 @@ for (const event of eventsDataset.events) {
   }
 }
 
-console.log(`Validated ${posts.length} pilot posts and ${eventsDataset.events.length} layoff events.`);
+console.log(`Validated ${posts.length} layoff accounts and ${eventsDataset.events.length} layoff events.`);

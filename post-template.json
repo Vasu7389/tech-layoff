@@ -1,0 +1,11 @@
+{
+  "id": "user:00000000-0000-4000-8000-000000000000",
+  "source": "user",
+  "postUrl": null,
+  "postedOn": "2026-01-01",
+  "role": "Software engineer",
+  "skills": ["JavaScript", "React"],
+  "experience": { "years": 3, "qualifier": "reported", "scope": "Software engineering" },
+  "lastCompany": null,
+  "recruiterProfileUrl": null
+}

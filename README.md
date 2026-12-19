@@ -2,7 +2,7 @@
 
 Reported tech layoffs worldwide, with source links.
 
-[View JSON](events.json) · [Report a layoff](https://github.com/Vasu7389/tech-layoff/issues/new?template=report-layoff.yml) · [Suggest a correction](https://github.com/Vasu7389/tech-layoff/issues/new?template=correct-record.yml) · [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
+[View JSON](events.json) · [Report a company layoff](https://github.com/Vasu7389/tech-layoff/issues/new?template=report-layoff.yml) · [Share your layoff](CONTRIBUTING.md#share-your-own-layoff) · [Suggest a correction](https://github.com/Vasu7389/tech-layoff/issues/new?template=correct-record.yml) · [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
 
 ## Sample events
 
@@ -20,11 +20,11 @@ Send a company name and public source link. The maintainer reviews every submiss
 ## Files
 
 - [events.json](events.json) - Company layoff rounds. Counts apply to the reported geography.
-- [posts.json](posts.json) - Reddit pilot for Codinn. These posts are excluded from event counts.
+- [posts.json](posts.json) - First-person layoff accounts. These posts are excluded from company event counts.
 
 ## For recruiters
 
-Opt-in recruiter introductions are planned on Codinn.
+Contributors can opt in by adding their own public professional profile. Contact them through the profile they shared.
 
 ## License
 

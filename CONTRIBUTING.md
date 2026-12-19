@@ -11,6 +11,15 @@ Use the [report form](https://github.com/Vasu7389/tech-layoff/issues/new?templat
 
 For a direct edit, update `events.json`, run `node validate.mjs`, and open a pull request. The maintainer approves changes before merging.
 
+## Share your own layoff
+
+1. Copy [post-template.json](post-template.json) into the `posts` array in [posts.json](posts.json). Keep `source` as `user` and generate a new ID with `node -p "'user:' + require('node:crypto').randomUUID()"`.
+2. Replace `postedOn` with the submission date (`YYYY-MM-DD`). Enter your role, skills, experience, and last company. Use `null` for details you prefer to omit and `[]` for skills you leave blank. Experience qualifiers are `reported`, `approximate`, and `more_than`.
+3. You can link to your own public account of the layoff in `postUrl`. Add your own public professional profile to `recruiterProfileUrl` only if you want recruiters to contact you through it. Both links are optional. Use HTTPS.
+4. Run `node validate.mjs` and open a pull request for review.
+
+Submit only your own experience. GitHub contributions and their history are public. Share only details you agree to publish and include in Codinn's analysis. Keep email addresses, phone numbers, and private documents out.
+
 ## Event fields
 
 `events.json` contains `schemaVersion: 2` and an `events` array.
