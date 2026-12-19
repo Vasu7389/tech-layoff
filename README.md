@@ -4,7 +4,7 @@ Reported tech layoffs worldwide, with source links.
 
 [Accounts JSON](posts.json) · [Events JSON](events.json) · [Share your layoff](CONTRIBUTING.md#share-your-own-layoff) · [Report a company layoff](https://github.com/Vasu7389/tech-layoff/issues/new?template=report-layoff.yml) · [Suggest a correction](https://github.com/Vasu7389/tech-layoff/issues/new?template=correct-record.yml) · [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
 
-## Layoff accounts
+## Layoff Posts
 
 <!-- layoff-accounts:start -->
 
@@ -18,7 +18,7 @@ Reported tech layoffs worldwide, with source links.
 
 <!-- layoff-accounts:end -->
 
-## Sample events
+## Layoff News
 
 | First reported | Company | Sector | Geography | Workers affected | Evidence |
 | --- | --- | --- | --- | ---: | --- |
