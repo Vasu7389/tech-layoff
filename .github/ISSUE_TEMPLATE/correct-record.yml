@@ -4,7 +4,7 @@ title: "Data correction: "
 body:
   - type: markdown
     attributes:
-      value: This issue is public. Use the record ID and public source links. Leave personal or confidential details out.
+      value: This issue is public. Keep personal details and private files out.
   - type: input
     id: record
     attributes:

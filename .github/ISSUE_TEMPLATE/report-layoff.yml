@@ -1,10 +1,10 @@
 name: Report a tech layoff
-description: Submit a public source for a tech workforce reduction in any country.
+description: Share a public source for a tech layoff.
 title: "Layoff report: "
 body:
   - type: markdown
     attributes:
-      value: This issue is public. Share a source about a company event and keep employee names, contact details, and private documents out of the issue.
+      value: This issue is public. Keep personal details and private files out.
   - type: input
     id: company
     attributes:
@@ -27,14 +27,14 @@ body:
     id: geography
     attributes:
       label: Country or geographic scope
-      description: Give the affected country or region, or enter Global if the source reports a worldwide event.
+      description: Enter a country, region, or Global.
   - type: input
     id: affected_workers
     attributes:
       label: Workers affected
-      description: Use the count for the scope above and say if it is approximate. Leave it blank if unclear.
+      description: Use the count for that geography, if known.
   - type: textarea
     id: context
     attributes:
       label: Context
-      description: Add the affected location or explain how this differs from a round already in the dataset.
+      description: Add details that help distinguish this round.
