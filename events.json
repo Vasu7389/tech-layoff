@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "paypal-2026-08-31-india",
+      "company": "PayPal",
+      "sector": "Fintech",
+      "country": "IN",
+      "firstReportedOn": "2026-09-02",
+      "occurredOn": "2026-08-31",
+      "affectedInIndia": { "count": 220, "qualifier": "approximate" },
+      "sources": [
+        {
+          "publisher": "Investing.com",
+          "type": "reported_company_statement",
+          "url": "https://www.investing.com/news/stock-market-news/paypal-cuts-around-600-jobs-in-india-moneycontrol-reports-4886937"
+        },
+        {
+          "publisher": "Reuters via Business Standard",
+          "type": "news_report",
+          "url": "https://www.business-standard.com/amp/companies/news/paypal-cuts-220-india-jobs-as-part-restructuring-plan-announced-earlier-126090301456_1.html"
+        }
+      ]
+    },
+    {
+      "id": "zupee-2026-01-30-india",
+      "company": "Zupee",
+      "sector": "Gaming",
+      "country": "IN",
+      "firstReportedOn": "2026-01-30",
+      "occurredOn": null,
+      "affectedInIndia": { "count": 200, "qualifier": "approximate" },
+      "sources": [
+        {
+          "publisher": "Inc42",
+          "type": "reported_company_statement",
+          "url": "https://inc42.com/buzz/zupee-lays-off-around-200-employees-to-focus-on-short-video-content/"
+        }
+      ]
+    },
+    {
+      "id": "gameskraft-2025-09-18-india",
+      "company": "Gameskraft",
+      "sector": "Gaming",
+      "country": "IN",
+      "firstReportedOn": "2025-09-18",
+      "occurredOn": null,
+      "affectedInIndia": { "count": 120, "qualifier": "reported" },
+      "sources": [
+        {
+          "publisher": "Inc42",
+          "type": "reported_company_statement",
+          "url": "https://inc42.com/buzz/now-gameskraft-lays-off-120-employees/"
+        }
+      ]
+    }
+  ]
+}

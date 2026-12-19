@@ -1,0 +1,35 @@
+name: Report a tech layoff in India
+description: Submit a public source for a workforce reduction affecting workers in India.
+title: "Layoff report: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Share a source about a company event and keep employee names, contact details, and private documents out of the issue.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: Link to a company announcement, official filing, or news report.
+    validations:
+      required: true
+  - type: input
+    id: reported_on
+    attributes:
+      label: Date first reported
+      placeholder: YYYY-MM-DD, if known
+  - type: input
+    id: affected_in_india
+    attributes:
+      label: Workers affected in India
+      description: Leave this blank if the source only provides a worldwide figure or the India count is unclear.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Add the affected location or explain how this differs from a round already in the dataset.

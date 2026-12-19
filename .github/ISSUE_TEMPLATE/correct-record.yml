@@ -1,0 +1,25 @@
+name: Correct a layoff record
+description: Update a date, source, or count, or flag a duplicate round.
+title: "Data correction: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use the record ID and public source links. Leave personal or confidential details out.
+  - type: input
+    id: record
+    attributes:
+      label: Record ID or company and date
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL or duplicate record ID
+    validations:
+      required: true

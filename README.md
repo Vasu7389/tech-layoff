@@ -1,31 +1,35 @@
-# Layoff Data
+# India Tech Layoffs Tracker — Open Dataset
 
-A structured index of first-person layoff posts for the [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer). The seed data consists of five manually reviewed Reddit posts. It describes what the authors shared and should be used as a sample of accounts.
+Track reported tech layoffs in India by company, sector, and date. Download source-linked JSON and help keep the dataset accurate by submitting public reports or corrections.
 
-## Data format
+[Browse the data](#india-tech-layoff-events) · [Download JSON](events.json) · [Report a layoff](https://github.com/Vasu7389/india-tech-layoffs/issues/new?template=report-layoff.yml) · [Open Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
 
-`posts.json` contains a `schemaVersion` and a `posts` array. Each record has these fields:
+## India tech layoff events
 
-| Field | Meaning |
-| --- | --- |
-| `id` | Stable identifier in the form `reddit:<post-id>` |
-| `source` | Platform identifier, currently `reddit` |
-| `postUrl` | Canonical public link to the original post |
-| `postedOn` | Date the post was published, in `YYYY-MM-DD` format |
-| `role` | Role at the time of layoff, or `null` |
-| `skills` | Array of skills or tools mentioned in the author's own description of their work, or an empty array |
-| `experience` | Reported years of experience with a `scope` and a `qualifier`, or `null` |
-| `lastCompany` | Employer that laid the author off, if they name it, or `null` |
+One row represents one reported layoff round affecting workers in India. The table shows examples from the starter dataset. Counts refer to workers in India and retain the precision used in the source.
 
-Use `reported` for a number without a qualifier, `approximate` for "about" or "roughly", and `more_than` for "over" or "more than". The `scope` records the kind of experience described. Convert months to fractional years if needed. Time at one employer is distinct from experience in a field.
+| First reported | Company | Sector | Workers affected | Evidence |
+| --- | --- | --- | ---: | --- |
+| 2026-09-02 | PayPal | Fintech | About 220 | [Company statement reported by Investing.com](https://www.investing.com/news/stock-market-news/paypal-cuts-around-600-jobs-in-india-moneycontrol-reports-4886937) |
+| 2026-01-30 | Zupee | Gaming | About 200 | [Company statement reported by Inc42](https://inc42.com/buzz/zupee-lays-off-around-200-employees-to-focus-on-short-video-content/) |
+| 2025-09-18 | Gameskraft | Gaming | 120 | [Company statement reported by Inc42](https://inc42.com/buzz/now-gameskraft-lays-off-120-employees/) |
 
-## Contributing
+## Help improve the tracker
 
-1. Use a public, first-person account of an actual layoff. For contributions involving another author, confirm permission to include the link and annotations. Exclude rumors, company announcements and comments.
-2. Add one record to `posts.json`. Check for duplicates and cross-posts. Reuse existing skill spellings, and leave missing fields empty or null as documented above. Read the post itself and use only facts the original author states about their own work.
-3. Keep post bodies, usernames, contact information and unrelated personal details out of the dataset.
-4. Run `node validate.mjs` and open a pull request. To request a correction or removal, open an issue with the record ID and avoid including personal details.
+**Know of a reported layoff in India? Send one public source link.** Use the [report form](https://github.com/Vasu7389/india-tech-layoffs/issues/new?template=report-layoff.yml) to share the company and its source. Use the [correction form](https://github.com/Vasu7389/india-tech-layoffs/issues/new?template=correct-record.yml) to fix a date, count, or duplicate. The maintainer reviews the evidence before updating the dataset. GitHub credits contributions on their issues and pull requests.
+
+See the [contribution guide](CONTRIBUTING.md) for source criteria, duplicate handling, and how to propose a JSON change.
+
+## Data and methodology
+
+[events.json](events.json) is the India event dataset. See the [data dictionary](CONTRIBUTING.md#event-fields) for the JSON format. The release contains a starter sample of publicly reported events. Coverage can change with reporting volume and source availability, so compare counts only where the underlying coverage is comparable.
+
+[posts.json](posts.json) is the five-post Reddit pilot used by the current Codinn Layoff Explorer. It illustrates the explorer's filters and is excluded from India event counts. Codinn pins a snapshot of this repository and updates it through manual redeploys.
+
+## For recruiters
+
+Codinn plans to let recruiters connect with tech workers who opt in to introductions. The open dataset contains company-level events. Candidate profiles and contact details belong in the opt-in flow on Codinn, where candidates can choose what to share and withdraw their profile.
 
 ## License
 
-The project-authored metadata and documentation are available under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The validator is available under the [MIT License](LICENSE). The linked posts remain subject to their respective rights.
+Project-authored metadata and documentation are available under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The validator is available under the [MIT License](LICENSE). Linked sources remain subject to their respective rights.
