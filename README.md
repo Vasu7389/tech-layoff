@@ -6,6 +6,8 @@ Reported tech layoffs worldwide, with source links.
 
 ## Layoff Posts
 
+This table displays firsthand layoff accounts from [posts.json](posts.json). Accounts can come from social media such as Reddit, LinkedIn, X, and YouTube, or be [submitted directly](CONTRIBUTING.md#share-your-own-layoff) by the people affected.
+
 <!-- layoff-accounts:start -->
 
 | Posted | Skills | Experience (years) | Last Company | Source |
