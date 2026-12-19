@@ -10,6 +10,11 @@ const publicHttpsUrl = (value) => {
   return url?.protocol === "https:" && !url.username && !url.password;
 };
 const userPostFields = ["id", "source", "postUrl", "postedOn", "role", "skills", "experience", "lastCompany", "recruiterProfileUrl"];
+const socialPostLinks = {
+  reddit: /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\/([a-z0-9]+)\/$/,
+  linkedin: /^https:\/\/www\.linkedin\.com\/(?:posts\/[^/?#]+-activity-|feed\/update\/urn:li:activity:)([0-9]+)(?:-[a-zA-Z0-9_-]+)?\/?$/,
+  x: /^https:\/\/x\.com\/[a-zA-Z0-9_]{1,15}\/status\/([0-9]+)\/?$/,
+};
 const validDate = (value) => {
   const date = new Date(value);
   return typeof value === "string" && Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
@@ -21,10 +26,10 @@ assert.ok(Array.isArray(posts), "Expected a posts array");
 
 for (const post of posts) {
   const { id, source, postUrl, postedOn, role, skills, experience, lastCompany, recruiterProfileUrl } = post;
-  assert.ok(source === "reddit" || source === "user", `${id}: unsupported source`);
-  if (source === "reddit") {
-    const link = /^https:\/\/www\.reddit\.com\/r\/\w+\/comments\/([a-z0-9]+)\/$/.exec(postUrl);
-    assert.ok(link && id === `reddit:${link[1]}`, `${id}: invalid Reddit link or ID`);
+  assert.ok(source === "user" || Object.hasOwn(socialPostLinks, source), `${id}: unsupported source`);
+  if (source !== "user") {
+    const link = typeof postUrl === "string" && socialPostLinks[source].exec(postUrl);
+    assert.ok(link && id === `${source}:${link[1]}`, `${id}: invalid ${source} link or ID`);
     assert.ok(recruiterProfileUrl == null, `${id}: recruiter links require a first-person submission`);
   } else {
     assert.ok(Object.keys(post).every((key) => userPostFields.includes(key)), `${id}: use only fields in post-template.json`);

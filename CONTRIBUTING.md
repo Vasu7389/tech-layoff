@@ -24,6 +24,8 @@ The README table updates automatically after posts are merged.
 
 Submit only your own experience. GitHub contributions and their history are public. Share only details you agree to publish and include in Codinn's analysis. Keep email addresses, phone numbers, and private documents out.
 
+Maintainers can add approved social records using `reddit:<postId>`, `linkedin:<activityId>`, or `x:<statusId>`. Use the matching `source` and a direct HTTPS post link without tracking parameters. Leave unreported fields blank as above.
+
 ## Event fields
 
 `events.json` contains `schemaVersion: 2` and an `events` array.
