@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import table from "./post-table.cjs";
 
 const readmeFile = new URL("./README.md", import.meta.url);
 const readme = readFileSync(readmeFile, "utf8");
@@ -8,7 +9,7 @@ const marker = /<!-- layoff-accounts:start -->[\s\S]*?<!-- layoff-accounts:end -
 assert.equal([...readme.matchAll(marker)].length, 1, "Expected one layoff accounts section in README.md");
 
 function cell(value) {
-  return (value || "Not mentioned")
+  return String(value === "" || value == null ? table.missingValue : value)
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[&<>|\\`*_~\[\]!]/g, (character) => `&#${character.charCodeAt(0)};`);
@@ -21,16 +22,13 @@ function sourceLink(label, value) {
   return `[${label}](<${url.href.replaceAll("|", "%7C")}>)`;
 }
 
-const prefixes = { reported: "", approximate: "About ", more_than: "Over " };
 const rows = [...posts]
   .sort((a, b) => b.postedOn.localeCompare(a.postedOn) || a.id.localeCompare(b.id))
-  .map(({ postedOn, role, skills, experience, lastCompany, source, postUrl, recruiterProfileUrl }) => {
-    const experienceText = experience
-      ? `${prefixes[experience.qualifier]}${experience.years} ${experience.years === 1 ? "year" : "years"} (${experience.scope})`
-      : null;
-    const links = [sourceLink(source === "reddit" ? "Reddit" : "Added by user", postUrl)];
+  .map(table.toTablePost)
+  .map(({ postedOn, skills, years, lastCompany, sourceLabel, postUrl, recruiterProfileUrl }) => {
+    const links = [sourceLink(sourceLabel, postUrl)];
     if (recruiterProfileUrl) links.push(sourceLink("Recruiter profile", recruiterProfileUrl));
-    const values = [postedOn, role, skills.join(", "), experienceText, lastCompany].map(cell);
+    const values = [postedOn, skills.join(", "), years, lastCompany].map(cell);
     return `| ${[...values, links.join(" · ")].join(" | ")} |`;
   });
 
@@ -38,8 +36,8 @@ const newline = readme.includes("\r\n") ? "\r\n" : "\n";
 const section = [
   "<!-- layoff-accounts:start -->",
   "",
-  "| Posted | Role | Skills | Experience | Last company | Source |",
-  "| --- | --- | --- | --- | --- | --- |",
+  `| ${table.columns.join(" | ")} |`,
+  `| ${table.columns.map(() => "---").join(" | ")} |`,
   ...rows,
   "",
   "<!-- layoff-accounts:end -->",

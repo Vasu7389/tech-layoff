@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import table from "./post-table.cjs";
 
 const { schemaVersion, posts } = JSON.parse(readFileSync(new URL("./posts.json", import.meta.url), "utf8"));
 const eventsDataset = JSON.parse(readFileSync(new URL("./events.json", import.meta.url), "utf8"));
@@ -39,6 +40,9 @@ for (const post of posts) {
   assert.ok(role === null || nonemptyString(role), `${id}: invalid role`);
   assert.ok(lastCompany === null || nonemptyString(lastCompany), `${id}: invalid last company`);
   assert.ok(Array.isArray(skills) && skills.every(nonemptyString), `${id}: invalid skills`);
+  for (const skill of skills) {
+    assert.ok(table.skillCategory(skill), `${id}: add an alias for "${skill}" to skill-categories.json`);
+  }
   assert.equal(new Set(skills.map((skill) => skill.toLowerCase())).size, skills.length, `${id}: duplicate skills`);
 
   if (experience !== null) {

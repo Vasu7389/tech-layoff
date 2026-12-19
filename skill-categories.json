@@ -1,0 +1,16 @@
+{
+  "Frontend": ["Frontend development", "Frontend engineer", "Frontend developer", "Front end", "Front-end development", "Front-end engineer", "Front-end developer", "UI", "UI engineer", "UI developer", "Web", "Web development", "Web developer", "Web engineer", "HTML", "CSS", "React", "Vue", "Angular", "Next.js"],
+  "Backend": ["Backend development", "Backend engineer", "Backend developer", "Back end", "Back-end development", "Back-end engineer", "Back-end developer", "Server-side development", "API development", "Node.js", "Spring Boot", "Django"],
+  "Full Stack": ["Full-stack", "Full stack development", "Full-stack development", "Full stack engineer", "Full-stack engineer", "Full stack developer", "Full-stack developer"],
+  "Mobile": ["Mobile development", "Mobile engineer", "Android", "iOS", "Flutter", "React Native"],
+  "Data Engineering": ["Data engineer", "Apache Spark", "Spark", "Databricks", "Stream processing", "ETL", "Data pipelines"],
+  "Data Analytics": ["Data analyst", "Data analysis", "Business intelligence", "BI", "Power BI", "Tableau"],
+  "Machine Learning": ["ML", "ML engineer", "Machine learning engineer", "AI", "Artificial intelligence", "Data science", "Data scientist"],
+  "Cloud and DevOps": ["Cloud computing", "Cloud engineer", "DevOps", "DevOps engineer", "SRE", "Site reliability engineering", "AWS", "Azure", "GCP", "Kubernetes", "Terraform"],
+  "Systems Engineering": ["Systems engineer", "Distributed networking", "Distributed systems", "C++", "Rust"],
+  "Quality Assurance": ["QA", "QA engineer", "Testing", "Test automation", "Software testing", "SDET"],
+  "Security": ["Cybersecurity", "Application security", "Security engineer", "Information security"],
+  "JavaScript": ["JS", "TypeScript", "TS"],
+  "Python": [],
+  "SQL": []
+}
