@@ -18,6 +18,8 @@ For a direct edit, update `events.json`, run `node validate.mjs`, and open a pul
 3. You can link to your own public account of the layoff in `postUrl`. Add your own public professional profile to `recruiterProfileUrl` only if you want recruiters to contact you through it. Both links are optional. Use HTTPS.
 4. Run `node validate.mjs` and open a pull request for review.
 
+The README table updates automatically after posts are merged.
+
 Submit only your own experience. GitHub contributions and their history are public. Share only details you agree to publish and include in Codinn's analysis. Keep email addresses, phone numbers, and private documents out.
 
 ## Event fields

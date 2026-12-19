@@ -16,3 +16,30 @@ jobs:
         with:
           node-version: 22
       - run: node validate.mjs
+  update-readme:
+    if: github.event_name == 'push' && github.repository == 'Vasu7389/tech-layoff'
+    needs: validate
+    permissions:
+      contents: write
+    concurrency:
+      group: layoff-readme-main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate the README table
+        run: |
+          node validate.mjs
+          node render-posts.mjs
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'Update layoff accounts table'
+          git push origin HEAD:main

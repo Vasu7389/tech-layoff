@@ -2,7 +2,21 @@
 
 Reported tech layoffs worldwide, with source links.
 
-[View JSON](events.json) · [Report a company layoff](https://github.com/Vasu7389/tech-layoff/issues/new?template=report-layoff.yml) · [Share your layoff](CONTRIBUTING.md#share-your-own-layoff) · [Suggest a correction](https://github.com/Vasu7389/tech-layoff/issues/new?template=correct-record.yml) · [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
+[Accounts JSON](posts.json) · [Events JSON](events.json) · [Share your layoff](CONTRIBUTING.md#share-your-own-layoff) · [Report a company layoff](https://github.com/Vasu7389/tech-layoff/issues/new?template=report-layoff.yml) · [Suggest a correction](https://github.com/Vasu7389/tech-layoff/issues/new?template=correct-record.yml) · [Codinn Layoff Explorer](https://www.codinn.dev/tools/layoff-explorer)
+
+## Layoff accounts
+
+<!-- layoff-accounts:start -->
+
+| Posted | Role | Skills | Experience | Last company | Source |
+| --- | --- | --- | --- | --- | --- |
+| 2026-01-28 | Scientist | Machine learning | About 10 years (Machine learning) | Amazon | [Reddit](<https://www.reddit.com/r/amazonemployees/comments/1qplnts/>) |
+| 2025-12-23 | Software engineer | C++, Distributed networking, Rust | Over 2 years (Software engineering) | Not mentioned | [Reddit](<https://www.reddit.com/r/Layoffs/comments/1pthanw/>) |
+| 2025-11-29 | Software engineer | Frontend development | 10 years (Software engineering) | Amazon | [Reddit](<https://www.reddit.com/r/cscareerquestions/comments/1p9j826/>) |
+| 2025-10-30 | Not mentioned | Apache Spark, Azure, Databricks, Stream processing | 6 years (Data engineering) | Not mentioned | [Reddit](<https://www.reddit.com/r/dataengineering/comments/1ojs19i/>) |
+| 2025-09-23 | Software engineer | Not mentioned | 22 years (Software engineering) | Not mentioned | [Reddit](<https://www.reddit.com/r/cscareerquestions/comments/1novfwm/>) |
+
+<!-- layoff-accounts:end -->
 
 ## Sample events
 
@@ -28,4 +42,4 @@ Contributors can opt in by adding their own public professional profile. Contact
 
 ## License
 
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for project data and docs. [MIT](LICENSE) for the validator. Linked sources retain their rights.
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for project data and docs. [MIT](LICENSE) for scripts. Linked sources retain their rights.
