@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "events": [
     {
       "id": "paypal-2026-08-31-india",
@@ -8,7 +8,7 @@
       "country": "IN",
       "firstReportedOn": "2026-09-02",
       "occurredOn": "2026-08-31",
-      "affectedInIndia": { "count": 220, "qualifier": "approximate" },
+      "affectedWorkers": { "count": 220, "qualifier": "approximate" },
       "sources": [
         {
           "publisher": "Investing.com",
@@ -23,13 +23,29 @@
       ]
     },
     {
+      "id": "freshworks-2026-05-05-global",
+      "company": "Freshworks",
+      "sector": "Enterprise software",
+      "country": null,
+      "firstReportedOn": "2026-05-05",
+      "occurredOn": null,
+      "affectedWorkers": { "count": 500, "qualifier": "approximate" },
+      "sources": [
+        {
+          "publisher": "Freshworks",
+          "type": "company_statement",
+          "url": "https://www.freshworks.com/theworks/company-news/message-from-ceo-may-2026/"
+        }
+      ]
+    },
+    {
       "id": "zupee-2026-01-30-india",
       "company": "Zupee",
       "sector": "Gaming",
       "country": "IN",
       "firstReportedOn": "2026-01-30",
       "occurredOn": null,
-      "affectedInIndia": { "count": 200, "qualifier": "approximate" },
+      "affectedWorkers": { "count": 200, "qualifier": "approximate" },
       "sources": [
         {
           "publisher": "Inc42",
@@ -45,7 +61,7 @@
       "country": "IN",
       "firstReportedOn": "2025-09-18",
       "occurredOn": null,
-      "affectedInIndia": { "count": 120, "qualifier": "reported" },
+      "affectedWorkers": { "count": 120, "qualifier": "reported" },
       "sources": [
         {
           "publisher": "Inc42",

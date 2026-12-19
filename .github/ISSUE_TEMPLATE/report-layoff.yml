@@ -1,5 +1,5 @@
-name: Report a tech layoff in India
-description: Submit a public source for a workforce reduction affecting workers in India.
+name: Report a tech layoff
+description: Submit a public source for a tech workforce reduction in any country.
 title: "Layoff report: "
 body:
   - type: markdown
@@ -24,10 +24,15 @@ body:
       label: Date first reported
       placeholder: YYYY-MM-DD, if known
   - type: input
-    id: affected_in_india
+    id: geography
     attributes:
-      label: Workers affected in India
-      description: Leave this blank if the source only provides a worldwide figure or the India count is unclear.
+      label: Country or geographic scope
+      description: Give the affected country or region, or enter Global if the source reports a worldwide event.
+  - type: input
+    id: affected_workers
+    attributes:
+      label: Workers affected
+      description: Use the count for the scope above and say if it is approximate. Leave it blank if unclear.
   - type: textarea
     id: context
     attributes:

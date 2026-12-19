@@ -34,23 +34,23 @@ for (const post of posts) {
   }
 }
 
-assert.equal(eventsDataset.schemaVersion, 1, "Unexpected India events schema version");
+assert.equal(eventsDataset.schemaVersion, 2, "Unexpected events schema version");
 assert.ok(Array.isArray(eventsDataset.events), "Expected an events array");
 const sourceTypes = ["official_notice", "company_statement", "reported_company_statement", "news_report"];
 
 for (const event of eventsDataset.events) {
-  const { id, company, sector, country, firstReportedOn, occurredOn, affectedInIndia, sources } = event;
+  const { id, company, sector, country, firstReportedOn, occurredOn, affectedWorkers, sources } = event;
   assert.ok(nonemptyString(id) && /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id), `${id}: invalid event ID`);
   assert.ok(!seen.has(id), `${id}: duplicate event ID`);
   seen.add(id);
 
   assert.ok(nonemptyString(company) && nonemptyString(sector), `${id}: missing company or sector`);
-  assert.equal(country, "IN", `${id}: event must cover India`);
+  assert.ok(country === null || (typeof country === "string" && /^[A-Z]{2}$/.test(country)), `${id}: expected a two-letter country code or null`);
   assert.ok(validDate(firstReportedOn), `${id}: invalid report date`);
   assert.ok(occurredOn === null || validDate(occurredOn), `${id}: invalid event date`);
-  if (affectedInIndia !== null) {
-    assert.ok(Number.isSafeInteger(affectedInIndia?.count) && affectedInIndia.count > 0, `${id}: invalid India count`);
-    assert.ok(["reported", "approximate"].includes(affectedInIndia.qualifier), `${id}: invalid India count qualifier`);
+  if (affectedWorkers !== null) {
+    assert.ok(Number.isSafeInteger(affectedWorkers?.count) && affectedWorkers.count > 0, `${id}: invalid affected-worker count`);
+    assert.ok(["reported", "approximate"].includes(affectedWorkers.qualifier), `${id}: invalid affected-worker count qualifier`);
   }
 
   assert.ok(Array.isArray(sources) && sources.length, `${id}: at least one public source is required`);
@@ -64,4 +64,4 @@ for (const event of eventsDataset.events) {
   }
 }
 
-console.log(`Validated ${posts.length} pilot posts and ${eventsDataset.events.length} India layoff events.`);
+console.log(`Validated ${posts.length} pilot posts and ${eventsDataset.events.length} layoff events.`);
