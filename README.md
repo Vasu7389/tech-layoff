@@ -28,4 +28,4 @@ Use `reported` for a number without a qualifier, `approximate` for "about" or "r
 
 ## License
 
-The project-authored metadata and documentation are available under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The linked posts remain subject to their respective rights.
+The project-authored metadata and documentation are available under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The validator is available under the [MIT License](LICENSE). The linked posts remain subject to their respective rights.
