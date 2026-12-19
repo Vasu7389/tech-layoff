@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "posts": [
+    {
+      "id": "reddit:1qplnts",
+      "source": "reddit",
+      "postUrl": "https://www.reddit.com/r/amazonemployees/comments/1qplnts/",
+      "postedOn": "2026-01-28",
+      "role": "Scientist",
+      "skills": ["Machine learning"],
+      "experience": { "years": 10, "qualifier": "approximate", "scope": "Machine learning" },
+      "lastCompany": "Amazon"
+    },
+    {
+      "id": "reddit:1pthanw",
+      "source": "reddit",
+      "postUrl": "https://www.reddit.com/r/Layoffs/comments/1pthanw/",
+      "postedOn": "2025-12-23",
+      "role": "Software engineer",
+      "skills": ["C++", "Distributed networking", "Rust"],
+      "experience": { "years": 2, "qualifier": "more_than", "scope": "Software engineering" },
+      "lastCompany": null
+    },
+    {
+      "id": "reddit:1p9j826",
+      "source": "reddit",
+      "postUrl": "https://www.reddit.com/r/cscareerquestions/comments/1p9j826/",
+      "postedOn": "2025-11-29",
+      "role": "Software engineer",
+      "skills": ["Frontend development"],
+      "experience": { "years": 10, "qualifier": "reported", "scope": "Software engineering" },
+      "lastCompany": "Amazon"
+    },
+    {
+      "id": "reddit:1ojs19i",
+      "source": "reddit",
+      "postUrl": "https://www.reddit.com/r/dataengineering/comments/1ojs19i/",
+      "postedOn": "2025-10-30",
+      "role": null,
+      "skills": ["Apache Spark", "Azure", "Databricks", "Stream processing"],
+      "experience": { "years": 6, "qualifier": "reported", "scope": "Data engineering" },
+      "lastCompany": null
+    },
+    {
+      "id": "reddit:1novfwm",
+      "source": "reddit",
+      "postUrl": "https://www.reddit.com/r/cscareerquestions/comments/1novfwm/",
+      "postedOn": "2025-09-23",
+      "role": "Software engineer",
+      "skills": [],
+      "experience": { "years": 22, "qualifier": "reported", "scope": "Software engineering" },
+      "lastCompany": null
+    }
+  ]
+}
